@@ -11,7 +11,7 @@ try:
     with con:
         cur = con.cursor()
         cur.execute(""" CREATE TABLE IF NOT EXISTS horarios(id INTEGER PRIMARY KEY AUTOINCREMENT,
-         dia_semana TEXT, 
+        dia_semana TEXT, 
         horario_inicio TIME,
         horario_fim TIME) """ )
 
@@ -19,3 +19,18 @@ try:
 
 except sqlite3.Error as e:
     print("Erro ao conectar ao criar tabela de horários:", e)
+
+    # criar tabela de alunos
+try:
+    with con:
+        cur = con.cursor()
+        cur.execute(""" CREATE TABLE IF NOT EXISTS alunos(id INTEGER PRIMARY KEY AUTOINCREMENT,
+        email TEXT, 
+        telefone NUMERIC,
+        cpf NUMERIC,
+        nome TEXT) """ )
+
+    print("Tabela de alunos criada com sucesso!")
+
+except sqlite3.Error as e:
+    print("Erro ao conectar ao criar tabela de alunos:", e)
